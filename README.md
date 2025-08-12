@@ -1,12 +1,14 @@
 # Microsoft Graph Term Store Client
 
-A Python script that authenticates to Microsoft 365 using the Graph API and retrieves term store groups using a service principal.
+A comprehensive Python toolkit for working with Microsoft 365 Term Store via the Graph API. Includes scripts for reading term store data and demonstration scripts for creating and managing sample term store items.
 
 ## Features
 
 - ✅ Service Principal authentication using MSAL
 - ✅ Microsoft Graph API integration
 - ✅ Term Store groups retrieval
+- ✅ **NEW**: Create sample term store items (groups, sets, terms)
+- ✅ **NEW**: Clean up demonstration items
 - ✅ Comprehensive error handling
 - ✅ JSON output for further processing
 - ✅ Verbose logging option
@@ -21,7 +23,10 @@ A Python script that authenticates to Microsoft 365 using the Graph API and retr
 ## Required Permissions
 
 Your Azure AD application needs the following permissions:
-- **TermStore.Read.All** (Application permission)
+- **TermStore.Read.All** (Application permission) - for reading term store data
+- **TermStore.ReadWrite.All** (Application permission) - for creating/deleting demo items
+
+**Note**: The demo scripts (`demo_create.py` and `demo_cleanup.py`) require write permissions.
 
 ## Setup
 
@@ -43,14 +48,26 @@ Your Azure AD application needs the following permissions:
 
 ## Usage
 
-### Basic Usage
+### 1. Read Term Store Groups
 ```bash
 python termstore_client.py
 ```
 
-### Verbose Logging
+### 2. Create Demo Items
+```bash
+python demo_create.py
+```
+
+### 3. Clean Up Demo Items
+```bash
+python demo_cleanup.py
+```
+
+### Verbose Logging (available for all scripts)
 ```bash
 python termstore_client.py --verbose
+python demo_create.py --verbose
+python demo_cleanup.py --verbose
 ```
 
 ## Output
@@ -90,9 +107,28 @@ TERM STORE GROUPS (2 found)
 💾 Results saved to 'termstore_groups.json'
 ```
 
+## Scripts Overview
+
+### `termstore_client.py`
+The original script that retrieves and displays term store groups from your Microsoft 365 tenant.
+
+### `demo_create.py` ⭐ NEW
+Creates sample term store items for demonstration purposes:
+- Creates a demo group named "Demo Group - Test"
+- Creates a demo term set named "Demo Term Set"
+- Creates 3 sample terms within the term set
+- Saves created item IDs to `demo_created_items.json` for cleanup
+
+### `demo_cleanup.py` ⭐ NEW
+Removes the demo items created by `demo_create.py`:
+- Reads item IDs from `demo_created_items.json`
+- Deletes terms, term set, and group in proper order
+- Confirms deletion with user before proceeding
+- Removes the tracking file after successful cleanup
+
 ## Error Handling
 
-The script handles various error scenarios:
+The scripts handle various error scenarios:
 
 - **Missing credentials**: Validates all required environment variables
 - **Authentication failures**: Clear error messages for auth issues
@@ -100,22 +136,40 @@ The script handles various error scenarios:
 - **Network issues**: Graceful handling of connection problems
 - **Permission issues**: Specific messaging for insufficient permissions
 
-## API Endpoint
+## API Endpoints Used
 
-This script calls the Microsoft Graph beta endpoint:
+### Read Operations (termstore_client.py)
 ```
 GET https://graph.microsoft.com/beta/termStore/groups
+```
+
+### Create Operations (demo_create.py)
+```
+POST https://graph.microsoft.com/beta/termStore/groups
+POST https://graph.microsoft.com/beta/termStore/sets
+POST https://graph.microsoft.com/beta/termStore/sets/{setId}/children
+```
+
+### Delete Operations (demo_cleanup.py)
+```
+DELETE https://graph.microsoft.com/beta/termStore/groups/{groupId}
+DELETE https://graph.microsoft.com/beta/termStore/sets/{setId}
+DELETE https://graph.microsoft.com/beta/termStore/sets/{setId}/terms/{termId}
 ```
 
 ## File Structure
 
 ```
 termStoreFun/
-├── .env                    # Environment variables (credentials)
-├── requirements.txt        # Python dependencies
-├── termstore_client.py     # Main script
-├── README.md              # This file
-└── termstore_groups.json  # Output file (created after running)
+├── .env                      # Environment variables (credentials)
+├── requirements.txt          # Python dependencies
+├── termstore_client.py       # Main retrieval script
+├── demo_create.py           # Demo creation script ⭐ NEW
+├── demo_cleanup.py          # Demo cleanup script ⭐ NEW
+├── instructions.txt         # API endpoint reference
+├── README.md               # This file
+├── termstore_groups.json   # Output from termstore_client.py
+└── demo_created_items.json # Tracking file for demo items (created by demo_create.py)
 ```
 
 ## Troubleshooting
@@ -126,7 +180,8 @@ termStoreFun/
 - Check that permissions are granted admin consent
 
 ### Permission Issues
-- Verify the app registration has `TermStore.Read.All` application permission
+- Verify the app registration has `TermStore.Read.All` application permission (for reading)
+- Verify the app registration has `TermStore.ReadWrite.All` application permission (for demo scripts)
 - Ensure admin consent has been granted for the permissions
 - Check that the service principal has access to the term store
 

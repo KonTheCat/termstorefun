@@ -1,0 +1,88 @@
+List groups
+
+GET /termStore/groups
+GET https://graph.microsoft.com/beta/termStore/groups
+
+Get store
+GET /termStore
+GET https://graph.microsoft.com/beta/termStore
+
+Create group
+POST /termStore/groups
+POST https://graph.microsoft.com/beta/termStore/groups
+Content-Type: application/json
+
+{
+  "displayName" : "myGroup"
+}
+
+Get termStore group
+GET /termStore/groups/{group-id}
+GET https://graph.microsoft.com/beta/termStore/groups/1FFD3F87-9464-488A-A0EC-8FB90911182C
+
+Delete group
+DELETE /termStore/groups/{groupId}
+DELETE https://graph.microsoft.com/beta/termStore/groups/{groupId}
+
+List sets
+GET /termStore/groups/{groupId}/sets
+GET https://graph.microsoft.com/beta/termStore/groups/{groupId}/sets
+
+Create set
+POST /termStore/sets
+POST https://graph.microsoft.com/beta/termStore/sets
+Content-Type: application/json
+
+{
+  "@odata.type": "#microsoft.graph.termStore.set",
+  "parentGroup":{
+      "id": "fc733b51-10f1-40fd-b784-dc6d1e42804b"
+   },
+   "localizedNames" : [
+      {
+        "languageTag" : "en-US",
+        "name" : "Department"
+      }
+  ]
+}
+
+Create term
+
+POST /termStore/sets/{setId}/children
+POST /termStore/sets/{setId}/terms/{termId}/children
+
+POST https://graph.microsoft.com/beta/termStore/sets/{setId}/children
+Content-Type: application/json
+
+{
+  "labels": [
+    {
+      "languageTag" : "en-US",
+      "name" : "Car",
+      "isDefault" : true
+    }
+  ]
+}
+
+Get set
+GET /termStore/sets/{set-id}
+GET /sites/{site-id}/termStore/sets/{set-id}
+GET https://graph.microsoft.com/beta/termStore/sets/8ed8c9ea-7052-4c1d-a4d7-b9c10bffea6f
+
+Get term
+GET /termStore/groups/{group-id}/sets/{set-id}/terms/{term-id}
+GET /termStore/sets/{set-id}/terms/{term-id}
+GET https://graph.microsoft.com/beta/termStore/groups/1FFD3F87-9464-488A-A0EC-8FB90911182C/sets/8ed8c9ea-7052-4c1d-a4d7-b9c10bffea6f/terms/81be9856-9856-81be-5698-be815698be81
+
+Update set
+PATCH /termStore/sets/{setId}
+PATCH https://graph.microsoft.com/beta/termStore/sets/{setId}
+Content-Type: application/json
+
+{
+  "description": "mySet"
+}
+
+Delete set
+DELETE /termStore/sets/{setId}
+DELETE https://graph.microsoft.com/beta/termStore/sets/{setId}
