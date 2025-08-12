@@ -1,0 +1,30 @@
+[
+  {
+    "id": "a3b071d3-ff8e-4c95-8289-7590b00efb41",
+    "description": "",
+    "displayName": "Customers",
+    "createdDateTime": "2025-08-12T17:47:37.24Z",
+    "scope": "global"
+  },
+  {
+    "id": "704a106a-3c3f-469b-b7db-cc5a0f234170",
+    "description": " ",
+    "displayName": "People",
+    "createdDateTime": "2014-09-12T03:29:45.713Z",
+    "scope": "global"
+  },
+  {
+    "id": "d87b6a37-c801-4a36-9046-6296d4779c87",
+    "description": " ",
+    "displayName": "Search Dictionaries",
+    "createdDateTime": "2014-09-12T03:29:45.727Z",
+    "scope": "global"
+  },
+  {
+    "id": "5f0faa39-649f-44a2-a2f3-2d2f56e4d6de",
+    "description": "These term sets are used by the system itself.",
+    "displayName": "System",
+    "createdDateTime": "2014-09-12T03:29:45.54Z",
+    "scope": "system"
+  }
+]
